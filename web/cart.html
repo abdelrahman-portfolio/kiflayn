@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="راجعي المنتجات والكميات في سلة كفلين قبل إكمال الطلب.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#F1E6D8">
+  <title>السلة | كفلين</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/fonts/rakkas.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+  <script src="catalog.js" defer></script>
+  <script src="cart.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+  <div class="shipping">شحن لكل محافظات مصر</div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="كفلين، الصفحة الرئيسية">
+        <img src="assets/logo-brown.png" alt="" width="453" height="356">
+      </a>
+      <nav class="site-nav" aria-label="القائمة الرئيسية">
+        <a class="nav-home" href="index.html">الرئيسية</a>
+        <a href="niqab-altaam.html">نقاب الطعام</a>
+        <a href="faq.html">الأسئلة الشائعة</a>
+      </nav>
+      <a class="button button-outline header-order header-cart" href="cart.html" aria-current="page">
+        السلة <span data-cart-count>٠</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cart-shell wrap" data-cart-view aria-labelledby="cart-title">
+      <h1 id="cart-title">السلة</h1>
+
+      <div class="cart-empty" data-cart-empty hidden>
+        <h2>سلتك فاضية</h2>
+        <a class="button button-primary" href="index.html#collection">شوفي المنتجات</a>
+      </div>
+
+      <div class="cart-layout" data-cart-content hidden>
+        <ul class="cart-items" data-cart-items aria-label="المنتجات في السلة" role="list"></ul>
+
+        <aside class="cart-summary" aria-labelledby="cart-summary-title">
+          <h2 id="cart-summary-title">ملخص الطلب</h2>
+          <div class="cart-summary-breakdown">
+            <p class="cart-summary-row">
+              <span>إجمالي المنتجات</span>
+              <span data-cart-subtotal></span>
+            </p>
+            <p class="cart-summary-row">
+              <span>الشحن</span>
+              <span data-cart-shipping></span>
+            </p>
+            <p class="cart-summary-row cart-summary-total">
+              <span>الإجمالي</span>
+              <strong data-cart-total></strong>
+            </p>
+          </div>
+          <a class="button button-primary" id="checkout-link" href="checkout.html">كمّلي الطلب</a>
+        </aside>
+      </div>
+
+      <noscript>
+        <p class="cart-noscript">شغّلي JavaScript في المتصفح عشان تراجعي السلة وتكمّلي الطلب.</p>
+      </noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="index.html" aria-label="كفلين، الصفحة الرئيسية">
+        <img src="assets/logo-brown.png" alt="" width="453" height="356">
+      </a>
+      <a class="footer-profile" href="https://www.instagram.com/kiflayn_eg/" target="_blank" rel="noopener" aria-label="تابعي كفلين على إنستجرام">
+        <bdi lang="en" dir="ltr">@kiflayn_eg</bdi>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>

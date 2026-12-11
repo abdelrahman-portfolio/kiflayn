@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar-EG" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F1E6D8">
+  <title>بيانات التوصيل | كفلين</title>
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/fonts/rakkas.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+  <link rel="stylesheet" href="checkout.css">
+  <script src="catalog.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="egypt-addresses.js" defer></script>
+  <script src="checkout.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+  <div class="shipping">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 5h12v12H3zM15 9h3.5l3 3v5H15"></path>
+      <circle cx="7.5" cy="17.5" r="2.5" fill="var(--icon-bg, none)"></circle>
+      <circle cx="17.5" cy="17.5" r="2.5" fill="var(--icon-bg, none)"></circle>
+    </svg>
+    شحن لكل محافظات مصر
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="index.html" aria-label="كفلين، الصفحة الرئيسية">
+        <img src="assets/logo-brown.png" alt="" width="453" height="356">
+      </a>
+      <nav class="site-nav" aria-label="القائمة الرئيسية">
+        <a class="nav-home" href="index.html">الرئيسية</a>
+        <a href="niqab-altaam.html">نقاب الطعام</a>
+        <a href="faq.html">الأسئلة الشائعة</a>
+      </nav>
+      <a class="button button-outline header-order header-cart" href="cart.html">
+        السلة <span data-cart-count>٠</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout wrap" id="main">
+    <nav class="breadcrumb" aria-label="مسار الصفحة">
+      <a href="index.html">الرئيسية</a> <span aria-hidden="true">/</span>
+      <a href="cart.html">السلة</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">بيانات التوصيل</span>
+    </nav>
+
+    <header class="checkout-heading">
+      <h1>بيانات التوصيل</h1>
+      <p id="checkout-intro" hidden>راجعي طلبك واكتبي العنوان، وبعدها كمّلي الطلب في واتساب.</p>
+    </header>
+
+    <section class="checkout-card checkout-empty" id="checkout-empty" aria-labelledby="checkout-empty-title" hidden>
+      <h2 id="checkout-empty-title">السلة فاضية</h2>
+      <p>ضيفي قطعة للسلة عشان تقدري تكمّلي الطلب.</p>
+      <a class="button button-primary" href="niqab-altaam.html">شوفي نقاب الطعام</a>
+      <a class="checkout-edit" href="cart.html">ارجعي للسلة</a>
+    </section>
+
+    <noscript>
+      <section class="checkout-card checkout-empty">
+        <p>شغّلي JavaScript عشان تكمّلي الطلب من السلة، أو كلمي كفلين مباشرة.</p>
+        <a class="button button-primary" href="https://wa.me/201110052544">كلمي كفلين على واتساب</a>
+      </section>
+    </noscript>
+
+    <div class="checkout-layout" id="checkout-content" hidden>
+      <aside class="checkout-card checkout-summary" aria-labelledby="checkout-summary-title">
+        <div class="checkout-summary-heading">
+          <h2 id="checkout-summary-title">ملخّص الطلب</h2>
+          <a class="checkout-edit" href="cart.html">عدّلي السلة</a>
+        </div>
+        <ul class="checkout-items" id="checkout-items"></ul>
+        <div class="checkout-total">
+          <span>إجمالي المنتجات</span>
+          <span id="checkout-subtotal"></span>
+        </div>
+        <div class="checkout-total">
+          <span>الشحن</span>
+          <span id="checkout-shipping"></span>
+        </div>
+        <div class="checkout-total checkout-grand-total">
+          <strong>الإجمالي شامل الشحن</strong>
+          <strong id="checkout-total"></strong>
+        </div>
+      </aside>
+
+      <form class="checkout-card checkout-form" id="checkout-form">
+        <p class="field-help">كل البيانات مطلوبة للتوصيل.</p>
+        <fieldset>
+          <legend>بيانات التواصل</legend>
+          <div class="checkout-fields">
+            <div class="order-field">
+              <label for="customer-name">الاسم بالكامل</label>
+              <input type="text" id="customer-name" autocomplete="name" required maxlength="64">
+            </div>
+            <div class="order-field">
+              <label for="customer-phone">رقم الموبايل</label>
+              <input type="tel" id="customer-phone" autocomplete="tel" dir="ltr" required maxlength="32" aria-describedby="customer-phone-help">
+              <p class="field-help" id="customer-phone-help">رقم موبايل مصري، زي <bdi dir="ltr">01012345678</bdi>.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>عنوان التوصيل</legend>
+          <div class="checkout-fields">
+            <div class="order-field">
+              <label for="governorate">المحافظة</label>
+              <select id="governorate" required autocomplete="address-level1">
+                <option value="">اختاري المحافظة</option>
+                <option value="__custom__">اكتبي محافظة بنفسك</option>
+              </select>
+              <div class="checkout-custom" id="governorate-custom-field" hidden>
+                <label for="governorate-custom">اسم المحافظة</label>
+                <input type="text" id="governorate-custom" autocomplete="address-level1" maxlength="50" disabled>
+              </div>
+            </div>
+            <div class="order-field">
+              <label for="city">المدينة أو المنطقة</label>
+              <select id="city" required disabled autocomplete="address-level2">
+                <option value="">اختاري المحافظة الأول</option>
+              </select>
+              <div class="checkout-custom" id="city-custom-field" hidden>
+                <label for="city-custom">اسم المدينة أو المنطقة</label>
+                <input type="text" id="city-custom" autocomplete="address-level2" maxlength="55" disabled>
+              </div>
+            </div>
+            <div class="order-field checkout-street">
+              <label for="street">الشارع</label>
+              <input type="text" id="street" autocomplete="address-line1" required maxlength="100">
+            </div>
+            <div class="order-field">
+              <label for="building">رقم أو اسم العمارة</label>
+              <input type="text" id="building" required maxlength="35">
+            </div>
+            <div class="order-field">
+              <label for="floor">الدور</label>
+              <input type="text" id="floor" required maxlength="20" placeholder="مثال أرضي">
+            </div>
+            <div class="order-field">
+              <label for="apartment">رقم أو وصف الشقة</label>
+              <input type="text" id="apartment" required maxlength="20">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="checkout-actions">
+          <button class="button button-primary" id="checkout-submit" type="submit" disabled>كمّلي على واتساب</button>
+          <p class="field-help">واتساب هيفتح بالرسالة جاهزة. راجعيها واضغطي «إرسال» عشان كفلين تستلم الطلب.</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="wordmark" href="index.html" aria-label="كفلين، الصفحة الرئيسية">
+        <img src="assets/logo-brown.png" alt="" width="453" height="356">
+      </a>
+      <a class="footer-profile" href="https://www.instagram.com/kiflayn_eg/" target="_blank" rel="noopener" aria-label="تابعي كفلين على إنستجرام">
+        <bdi lang="en" dir="ltr">@kiflayn_eg</bdi>
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
